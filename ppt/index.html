@@ -88,5 +88,16 @@
     <img src="../assets/images/rl2-banner-on-dark.webp" alt="RL² Lab — Real Life &amp; Real Learning Lab" width="640" height="98">
   </footer>
   <script type="module" src="src/main.js"></script>
+  <!-- Cloudflare Web Analytics: cookieless. Loaded only on the public site so local previews are not counted; spa:false keeps in-page section links from counting as extra page views. -->
+  <script>
+  if (location.hostname === 'sii-k7.github.io') {
+    const beacon = document.createElement('script');
+    beacon.type = 'module';
+    beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    beacon.setAttribute('data-cf-beacon', '{"token": "89bbd5eed93a4dc792e3ac1ba182746e", "spa": false}');
+    document.body.append(beacon);
+  }
+  </script>
+  <!-- End Cloudflare Web Analytics -->
 </body>
 </html>
