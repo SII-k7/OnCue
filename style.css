@@ -210,3 +210,8 @@ footer{color:#e1f0e7;font-size:14px;letter-spacing:0;font-weight:400}footer .wra
 .footer-brand{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
 .footer-brand img{display:block;width:220px;max-width:100%;height:auto}
 @media(max-width:600px){.hero-copy .authors{margin-bottom:5px}.hero-copy .affiliations{font-size:12px}.hero-brand{margin:8px 0}.hero-brand img{width:min(220px,60vw)}footer .wrap{flex-direction:column;align-items:flex-start;gap:16px}.footer-brand{gap:8px}}
+
+/* Author homepage links (12-11): divider before the external link in the hero nav; quiet underline on the first author name. */
+.hero-nav .author-link{display:inline-flex;align-items:center;gap:.35em;padding-left:clamp(24px,1.6vw,40px);border-left:1px solid #ffffff80}
+.authors .author-home{text-decoration:underline;text-decoration-color:#ffffff70;text-decoration-thickness:1px;text-underline-offset:.2em}
+.authors .author-home:hover{text-decoration-color:currentColor}
