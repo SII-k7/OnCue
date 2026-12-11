@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#080b0a">
+  <title>Try the Shot — OnCue</title>
+  <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg class="defs" aria-hidden="true" focusable="false">
+    <defs>
+      <radialGradient id="cue-ball-shade" cx="36%" cy="30%" r="78%"><stop offset="0" stop-color="#fffdf7"/><stop offset=".55" stop-color="#eee7d6"/><stop offset="1" stop-color="#9c9584"/></radialGradient>
+      <symbol id="key-arrow" viewBox="0 0 12 12"><path d="M9.5 6h-7M5.5 3 2.5 6l3 3"/></symbol>
+    </defs>
+  </svg>
+  <main id="experience">
+    <section class="viewport" aria-labelledby="heading">
+      <canvas id="table" aria-label="First-person billiards table. Drag left or right to aim; use the arrow keys for small steps."></canvas>
+      <div class="shade" aria-hidden="true"></div>
+      <p class="loading" id="loading" role="status">Loading the table…</p>
+      <header class="intro">
+        <a class="wordmark" href="../" aria-label="OnCue paper page">OnCue</a>
+        <h1 id="heading">Aim by eye.</h1>
+        <p class="lead">One long cut shot. Can you find the line?</p>
+        <p class="provenance"><svg class="layout-map" id="layout-map" aria-hidden="true"></svg><span>The table and both balls are laid out exactly as in the paper’s 24-shot hardware test.</span></p>
+      </header>
+      <div class="controls" id="controls">
+        <dl class="howto" aria-label="How to play">
+          <div><dt>Aim</dt><dd><span class="fine-pointer">Drag with the mouse, or press <span class="keys"><kbd><svg class="arrow"><use href="#key-arrow"/></svg><span class="sr">Left</span></kbd><kbd><svg class="arrow r"><use href="#key-arrow"/></svg><span class="sr">Right</span></kbd><kbd><svg class="arrow u"><use href="#key-arrow"/></svg><span class="sr">Up</span></kbd><kbd><svg class="arrow d"><use href="#key-arrow"/></svg><span class="sr">Down</span></kbd></span></span><span class="coarse-pointer">Drag across the table</span><small><span class="fine-pointer">Hold <kbd>Shift</kbd> or turn on Fine for 0.01° steps</span><span class="coarse-pointer">Turn on Fine for 0.01° steps</span></small></dd></div>
+          <div><dt>Strike</dt><dd><span class="fine-pointer">Press <kbd>Space</kbd> or the Strike button</span><span class="coarse-pointer">Tap Strike</span></dd></div>
+          <div><dt>Spin</dt><dd><span class="fine-pointer">Click</span><span class="coarse-pointer">Tap</span> a point on the cue ball to set where the tip strikes</dd></div>
+        </dl>
+        <div class="control-actions">
+          <div class="spin-pad" id="spin-pad" role="slider" tabindex="0" aria-label="Where the cue tip strikes the cue ball" aria-valuetext="Centre ball, no spin">
+            <svg viewBox="-50 -50 100 100" aria-hidden="true">
+              <circle r="46" fill="url(#cue-ball-shade)"/>
+              <circle class="spin-zone" r="23"/>
+              <path class="spin-tick" d="M0 -27v-5M0 27v5M-27 0h-5M27 0h5M-3 0h6M0 -3v6"/>
+              <circle class="spin-halo" id="spin-halo" r="9.5"/>
+              <circle class="spin-dot" id="spin-dot" r="5.5"/>
+            </svg>
+            <span class="spin-label"><span class="spin-title">Spin</span><span class="spin-value" id="spin-readout">Centre ball</span><span class="spin-detail" id="spin-detail">No spin</span></span>
+          </div>
+          <button class="fine" id="fine" type="button" aria-pressed="false"><span class="switch" aria-hidden="true"></span>Fine<small>0.01°</small></button>
+          <button class="strike" id="strike" type="button">Strike<kbd class="desktop-hint">Space</kbd></button>
+        </div>
+      </div>
+    </section>
+    <section class="result" id="result" aria-live="polite" hidden>
+      <div class="result-inner">
+        <p class="result-kicker">Shot <span id="result-number"></span></p>
+        <h2 id="verdict"></h2>
+        <p class="result-caption" id="result-caption"></p>
+        <ul class="legend" aria-label="Lines drawn on the table">
+          <li><i class="legend-reader"></i>Your line</li>
+          <li><i class="legend-ideal"></i>Ideal line</li>
+          <li><i class="legend-band"></i>±0.56° pocket band</li>
+        </ul>
+        <div class="figures">
+          <div><span>Your line</span><strong id="error-deg"></strong><small id="error-side"></small></div>
+          <div><span>At the ghost ball</span><strong id="error-mm"></strong><small>over 0.92 m</small></div>
+        </div>
+        <p class="spin-note" id="spin-note" hidden><svg viewBox="-12 -12 24 24" aria-hidden="true"><circle r="11" fill="url(#cue-ball-shade)"/><circle class="mini-zone" r="5.5"/><circle class="mini-dot" id="note-dot" r="2.4"/></svg><span id="spin-note-text"></span></p>
+        <figure class="strip">
+          <figcaption>Your shot among OnCue’s 23 valid shots</figcaption>
+          <svg id="error-strip" viewBox="0 0 440 146" role="img" aria-label="OnCue shot errors compared with your shot"></svg>
+          <p class="band-note">Each dot is one OnCue shot, green if pocketed. Every shot inside the ±0.56° band was pocketed.</p>
+        </figure>
+        <table class="scorecard">
+          <thead><tr><th scope="col"><span class="sr">Player</span></th><th scope="col">Pocketed</th><th scope="col">Median error</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">OnCue</th><td>18 / 24</td><td>0.38°</td></tr>
+            <tr><th scope="row">Five novices</th><td>11 / 24</td><td class="na"><span aria-hidden="true">–</span><span class="sr">not reported</span></td></tr>
+            <tr class="you"><th scope="row">You</th><td id="tally"></td><td id="your-median"></td></tr>
+          </tbody>
+        </table>
+        <button class="again" id="again" type="button">Try again</button>
+        <p class="simulation-note">Shot outcome uses the paper’s pocket band. Motion after contact is illustrative.</p>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <a href="../">← Paper Page</a>
+    <p>Keqi Zhu · Zhengyao Wang · Zixuan Li · Chenhan Xiong · Haoyang Li · Liyun Yan · Yizhi Chen · Zhanxiang Cao · Yue Gao</p>
+    <img src="../assets/images/rl2-banner-on-dark.webp" alt="RL² Lab — Real Life &amp; Real Learning Lab" width="640" height="98">
+  </footer>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

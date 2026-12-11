@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Reusing a humanoid whole-body policy for precision manipulation.">
+  <title>OnCue: Reusing a Humanoid Whole-Body Policy for Precision Manipulation</title>
+  <meta property="og:title" content="OnCue: Reusing a Humanoid Whole-Body Policy for Precision Manipulation">
+  <meta name="twitter:title" content="OnCue: Reusing a Humanoid Whole-Body Policy for Precision Manipulation">
+  <meta property="og:image" content="assets/images/social-v6.jpg">
+  <meta name="twitter:image" content="assets/images/social-v6.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=3.8">
+  <script src="app.js?v=3.9-abstract" defer></script>
+</head>
+<body>
+<header class="hero" id="top">
+  <div class="v5-screen" aria-hidden="true">
+    <div class="v5-sequential">
+      <video id="v5-rear" width="1920" height="1080" class="active" data-hero-src="assets/videos/hero-rear-v5.mp4" poster="assets/videos/hero-rear-v5.jpg" autoplay muted loop playsinline preload="metadata"></video>
+      <video id="v5-front" width="1920" height="1080" data-hero-src="assets/videos/hero-front-v5.mp4" poster="assets/videos/hero-front-v5.jpg" autoplay muted loop playsinline preload="metadata"></video>
+      <video id="v7-head-on" width="1920" height="1080" data-hero-src="assets/videos/cycle-head-on-v7.mp4" data-hero-poster="assets/videos/cycle-head-on-v7.jpg" muted playsinline preload="none"></video>
+    </div>
+    <div class="v5-grid">
+      <video id="v5-grid" width="1920" height="1080" data-hero-src="assets/videos/hero-grid-v5.mp4" poster="assets/videos/hero-grid-v5.jpg" autoplay muted loop playsinline preload="metadata"></video>
+      <div class="tile-words"><span>Stroke</span><span>Pocket</span><span>18 of 24</span><span>Feet planted</span></div>
+    </div>
+    <div class="v5-local-scrim"></div>
+  </div>
+  <span class="v5-segment-label">Rear three-quarter · stroke</span>
+  <p class="v5-footnote">Two separate hardware strokes. Background and overhead safety rig defocused; the robot, cue, table and balls are unaltered.</p>
+  <div class="hero-backdrop" aria-hidden="true"></div>
+  <div class="hero-film" aria-hidden="true">
+    <div class="hero-row rear"><video id="hero-rear" width="1600" height="900" data-hero-src="assets/videos/hero-rear34.mp4" autoplay muted loop playsinline preload="metadata" poster="assets/videos/hero-rear34.jpg"></video><span>Rear three-quarter · stroke</span></div>
+    <div class="hero-row front"><video id="hero-front" width="1280" height="720" data-hero-src="assets/videos/hero-front-mobile.mp4" autoplay muted loop playsinline preload="metadata" poster="assets/videos/hero-front-mobile.jpg"></video><span>Front · pocket</span></div>
+  </div>
+  <nav class="hero-nav" aria-label="Page navigation"><div><a href="#abstract">Overview</a><a href="#method">Method</a><a href="#results">Results</a></div></nav>
+  <div class="hero-copy">
+    <h1 id="project-name">OnCue</h1>
+    <p class="paper-title">Reusing a Humanoid Whole-Body Policy for Precision Manipulation</p>
+    <p class="authors"><span class="author-item">Keqi Zhu<sup>1,2,3</sup>,</span> <span class="author-item">Zhengyao Wang<sup>2</sup>,</span> <span class="author-item">Zixuan Li<sup>2</sup>,</span> <span class="author-item">Chenhan Xiong<sup>2</sup>,</span> <span class="author-item">Haoyang Li<sup>2,3</sup>,</span> <span class="author-item">Liyun Yan<sup>2,3</sup>,</span> <span class="author-item">Yizhi Chen<sup>3,4</sup>,</span> <span class="author-item">Zhanxiang Cao<sup>2,3</sup>,</span> <span class="author-item">Yue Gao<sup>2,3,†</sup></span></p>
+    <p class="affiliations"><span><sup>1</sup> Zhejiang University</span> <span><sup>2</sup> RL² Lab, Shanghai Jiao Tong University</span> <span><sup>3</sup> Shanghai Innovation Institute</span> <span><sup>4</sup> Tongji University</span> <span><sup>†</sup> Corresponding author</span></p>
+    <div class="hero-brand"><img src="assets/images/rl2-banner-on-dark.webp" width="640" height="98" alt="RL² Lab — Real Life &amp; Real Learning Lab"></div>
+    <div class="hero-actions" aria-label="Project resources"><a href="https://arxiv.org/abs/2612.16075">Paper</a><a href="#supplementary">Video</a><button disabled>Code <small>coming soon</small></button><a href="#bibtex">BibTeX</a><a class="hero-slides-pill" href="./ppt/">Try the Shot <span aria-hidden="true">↗</span></a></div>
+    <p class="hero-caption">Two strokes from the robot’s sessions. Background and overhead safety rig defocused; the robot, cue, table and balls are unaltered.</p>
+  </div>
+</header>
+<nav class="sticky-nav" aria-label="Section navigation" aria-hidden="true" inert>
+  <a class="sticky-brand" href="#top" data-project-name></a>
+  <div class="sticky-links-wrap"><div class="sticky-links"><a href="#results">Results</a><a href="#method">Method</a><a href="#skills">Generalization</a><a href="#bibtex">BibTeX</a></div></div>
+  <div class="sticky-actions" aria-label="Project resources"><a href="https://arxiv.org/abs/2612.16075">Paper</a><a href="#supplementary">Video</a><button disabled>Code <small>soon</small></button><a class="sticky-slides" href="./ppt/">Try the Shot <span aria-hidden="true">↗</span></a></div>
+</nav>
+<main>
+<section class="section wrap intro" id="abstract">
+  <div class="section-head"><p class="eyebrow">OVERVIEW</p><h2 style="text-wrap: balance">Precision, balance and tool use, <span>in one stroke.</span></h2></div>
+  <div class="intro-media" id="supplementary">
+    <div class="supplementary-frame">
+      <video id="supplementary-video" width="1920" height="1080" controls playsinline preload="none" poster="assets/videos/oncue-supplementary.jpg" aria-label="OnCue supplementary video">
+        <source src="assets/videos/oncue-supplementary.mp4?v=3.9-abstract" type="video/mp4">
+        <track kind="captions" src="assets/videos/oncue-supplementary.en.vtt?v=3.9-abstract" srclang="en" label="English">
+      </video>
+      <button id="supplementary-play" class="supplementary-play" type="button" aria-label="Play supplementary video"><span aria-hidden="true"></span></button>
+    </div>
+    <p class="caption">Supplementary video · 2:57 · English narration, AI-generated voice</p>
+  </div>
+  <div class="abstract"><p>Whole-body controllers keep humanoids balanced, but adapting them to precision manipulation typically requires retraining. Retraining lower bodies or learning task-specific residuals is costly and range-limited, whereas directly overriding arm joints alters encoder feedback to the base policy and triggers arm-body conflict. We present OnCue, a deployment-time method that reuses a fixed whole-body policy alongside an independent arm controller and optional torso support. <span class="abstract-rest" id="abstract-rest">OnCue predicts the command-induced joint motion with a causal joint-response model and subtracts it from measured joint positions and velocities, leaving physical IMU feedback untouched. To catch unstable response times before deployment, we also introduce a local stability screen. Without retraining the base policy, OnCue enables a physical humanoid to pocket 18 of 24 long cut shots using only onboard sensing; across three additional simulated tasks, it completes every trial reliably where naive overriding routinely fails and matches lower-body retraining on drawing. These results enable practical policy reuse for precision tasks.</span></p><button class="abstract-toggle" aria-expanded="false" aria-controls="abstract-rest">Read the full abstract</button></div>
+</section>
+<section class="section panel mint" id="results"><div class="wrap">
+  <div class="section-head"><p class="eyebrow">REAL-WORLD BILLIARDS</p><h2>One fixed policy pockets <span>18 of 24 shots</span> on a real Unitree G1.</h2><p>Five novice humans averaged 11/24 on the same shot. Planar metrology: 0.38° median outgoing-angle error over 23 valid impacts. Fixed stance. Pre-stroke head-camera aiming. Onboard sensing.</p></div>
+  <div class="featured"><figure class="clip slow"><video data-src="assets/videos/acceptance-feature-v6.mp4" poster="assets/videos/acceptance-feature-v6.jpg" width="1280" height="720" autoplay muted loop playsinline preload="none" aria-label="A pocketed acceptance shot in four-times slow motion"></video><figcaption><b>ACCEPTANCE SHOT</b><span>4× slow motion</span></figcaption></figure><p class="caption">0.9 m/s · shot 1 · pocketed · 4× slow motion</p></div>
+  <div class="acceptance-head"><h3>18 pocketed, 6 missed</h3><p>Every shot, in report order. Select a tile to watch it alone.</p></div>
+  <div class="wall" id="acceptance-wall"><canvas id="wall-canvas" aria-hidden="true"></canvas><div id="wall-tiles" class="wall-tiles" aria-label="Acceptance shots"></div><video id="wall-video" width="1920" height="504" autoplay data-src="assets/videos/acceptance-wall.mp4" poster="assets/videos/acceptance-wall.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+  <p class="caption">Rows follow the report: 0.9 m/s, 0.8 m/s, then 1.0 m/s. Outcomes were scored by the operator; impact timing for 1.0 m/s shot 4 is approximate.</p>
+  
+</div></section>
+<section class="section panel rose" id="conflict"><div class="wrap">
+  <div class="section-head"><p class="eyebrow">THE CONFLICT</p><h2>With Naive Override, the policy <span>fights the arm.</span></h2><p>The fixed policy interprets commanded arm motion as an error. The interface removes predicted self-motion from its kinematic observations while retaining physical IMU feedback.</p></div>
+  <div class="comparison-grid"><figure class="clip comparison good"><video width="1280" height="720" data-src="assets/videos/phi.mp4" poster="assets/videos/phi.jpg" autoplay muted loop playsinline preload="none" aria-label="OnCue hardware stroke with planted feet"></video><figcaption><b>ONCUE</b><span>Planted feet · completed</span></figcaption></figure><figure class="clip comparison bad"><video width="1280" height="720" data-src="assets/videos/raw.mp4" poster="assets/videos/raw.jpg" autoplay muted loop playsinline preload="none" aria-label="Naive Override hardware stroke, stopped by safety guard"></video><figcaption><b>NAIVE OVERRIDE</b><span>Both feet lift · safety auto-disable</span></figcaption></figure></div>
+  <p class="caption">In the harness check, OnCue completed 3/3 with planted feet; Naive Override failed all 3 via automatic safety disable. Shot 3 lifted both feet.</p>
+  <div class="chart-card"><div><h3>Switch the observation.</h3><p>Simulated pelvis displacement after stroke onset, nominal stance at 1.0 m/s. Curves show mean ± SD over five runs.</p><div class="switch" aria-label="Observation mode"><button data-mode="phi" aria-pressed="true">OnCue</button><button data-mode="raw" aria-pressed="false">Naive Override</button></div><div class="peak"><strong id="peak-value">7.1 mm</strong><span>peak pelvis excursion</span></div></div><div class="chart"><svg id="pelvis" viewBox="0 0 650 330" role="img" aria-label="Pelvis displacement versus time: OnCue and Naive Override"></svg></div></div>
+</div></section>
+<section class="section wrap" id="method">
+  <div class="section-head"><p class="eyebrow">THE FRAMEWORK</p><h2>Four analytic pieces around <span>one fixed policy.</span></h2><p>The policy keeps its weights. A small interface coordinates the path, arm, observation and body support.</p></div>
+  <figure class="framework"><button id="framework-open" class="framework-open" aria-label="Open a zoomable framework diagram"><img src="assets/images/framework.png?v=3.9-abstract" width="4296" height="2040" alt="OnCue feedback correction, task and optional support, fixed policy and plant, with the shot cycle and active modules."></button><figcaption>Control framework and shot cycle from the paper. Arm and body-support commands occupy disjoint joint sets. Select the diagram to zoom.</figcaption></figure>
+  <div class="module-grid"><article class="module red-module"><b>Φ</b><h3>Feedback correction</h3><p>Predict self-motion and subtract it from kinematic policy inputs; retain residuals and the physical IMU.</p></article><article class="module blue-module"><b>P, A</b><h3>Path &amp; arm</h3><p>Lock the cue geometry before the stroke and smoothly hand the arm to a precision controller.</p></article><article class="module blue-module"><b>B</b><h3>Body support</h3><p>Preview arm loads and add leg-and-waist support offsets to steady the torso.</p></article><article class="module green-module"><b>π</b><h3>Fixed policy</h3><p>The whole-body policy supplies posture and balance throughout the motion.</p></article></div>
+  <div class="cycle"><div class="cycle-copy"><h3>The shot cycle, in four phases.</h3><p>Select a phase to see which modules are active.</p><div class="steps" role="tablist" aria-label="Shot phase"><button role="tab" data-step="0">Stand</button><button role="tab" data-step="1">Bend &amp; aim</button><button role="tab" data-step="2">Stroke &amp; return</button><button role="tab" data-step="3">Rise</button></div><p class="cycle-disclosure">Four separate strokes, four viewpoints.</p><div class="viewpoints" role="group" aria-label="Shot viewpoint"><button type="button" data-view="side">Side</button><button type="button" data-view="front-left">Front-left</button><button type="button" data-view="head-on">Head-on</button><button type="button" data-view="rear">Rear</button></div></div><div class="cycle-card" id="cycle-panel" role="tabpanel"><figure class="clip cycle-clip"><video id="cycle-video" width="1920" height="1080" data-src="assets/videos/cycle-front-left-v7.mp4" poster="assets/videos/cycle-front-left-v7.jpg" autoplay muted loop playsinline preload="none" aria-label="Selected phase of the shot cycle"></video><figcaption><b id="cycle-view-label">FRONT-LEFT VIEW</b></figcaption></figure><div><h4>Active modules</h4><div id="cycle-chips" class="chips"></div><p id="cycle-description"></p></div></div></div>
+</section>
+<section class="section panel sky" id="skills"><div class="wrap">
+  <div class="section-head"><p class="eyebrow">ACROSS CONTROLLERS</p><h2>One arm response model, three additional controllers, <span>zero falls.</span></h2><p>The same interface is reused across three MuJoCo checkpoints, without body support in these hand tasks.</p></div>
+  <div class="task-tabs" role="tablist" aria-label="Generalization task"><button role="tab" data-task="0">Squat drawing</button><button role="tab" data-task="1">Standing reach</button><button role="tab" data-task="2">Push-resistant holding</button></div>
+  <div class="sim-grid" id="skills-videos"></div>
+  <div class="table-wrap"><div class="table-scroll" tabindex="0" aria-label="Cross-checkpoint results, scroll horizontally"><table><caption>Cross-checkpoint tasks · falls / planned runs and completed-run median RMS</caption><thead><tr><th>Task</th><th>Naive Override falls</th><th>OnCue falls</th><th>OnCue error (mm)</th><th>Zero-Mask falls / error (mm)</th><th>Freeze falls / error (mm)</th></tr></thead><tbody><tr><td>Squat drawing</td><td>61/90</td><td>0/90</td><td>8.6–12.1</td><td>—</td><td>—</td></tr><tr><td>Drawing, 1.8×</td><td>25/30</td><td>0/30</td><td>9.9 L, 13.6 R</td><td>0/30 (15.8/18.2)</td><td>0/30 (11.1/14.0)</td></tr><tr><td>Reaching</td><td>150/150</td><td>0/150</td><td>7.35–8.03</td><td>15/30 (1158)</td><td>0/30 (7.24)</td></tr><tr><td>Holding, estimated pose</td><td>30/30</td><td>0/30</td><td>53.0</td><td>0/30 (58.3)</td><td>0/30 (59.1)</td></tr><tr><td>Holding, true pose</td><td>—</td><td>0/30</td><td>8.48</td><td>0/30 (8.38)</td><td>0/30 (8.32)</td></tr></tbody></table></div><p class="caption">Estimated translation and idealized orientation unless marked true pose; 30 runs per cell. Reaching: Naive Override and OnCue cover five durations; Zero-Mask and Freeze use 2 s, with the Zero-Mask error from 15 survivors. Overall paired estimated-pose falls: 266/300 with Naive Override → 0/300 with OnCue.</p><p class="caption">Abrupt unfreezing causes a 335 mm pelvis lurch; ramped Freeze matches OnCue at handback, while feedback correction decays smoothly.</p></div>
+</div></section>
+<section class="section panel sand" id="retraining"><div class="wrap">
+  <div class="section-head"><p class="eyebrow">THE RETRAINING TRADE-OFF</p><h2>Compared with <span>retraining the body.</span></h2><p>Equal-budget OnCue matches retrained-body drawing accuracy; the retrained body can leave its training range.</p></div>
+  <div class="retrain-layout"><div id="retrain-video"></div><div class="retrain-facts"><div><span>Retrained body · beyond range</span><strong>10/30 falls</strong><p>A retrained reaching body falls in 10 of 30 out-of-range trials.</p></div><div><span>Retrained body · squat drawing</span><strong>Matched median accuracy</strong><p>At an equal 30k-iteration budget, OnCue matches median drawing accuracy with a tighter right-hand spread. The retrained squat body leaves its training range in 9 of 30 runs per size.</p></div></div></div>
+</div></section>
+<section class="section wrap" id="response"><div class="section-head"><p class="eyebrow">STABILITY</p><h2>Choosing the <span>response time.</span></h2><p>A response that is too slow lets body conflict return; one that is too fast can excite a closed-loop oscillation.</p></div>
+  <div class="response-layout"><div id="response-video"></div><div class="chart-card compact"><div><h3>Fast edge, slow edge.</h3><p>Mean peak pelvis excursion at 1.0 m/s, three runs per response setting and five for Naive Override.</p></div><div class="chart"><svg id="tau" viewBox="0 0 650 330" role="img" aria-label="Peak pelvis excursion versus response time"></svg></div></div></div><p class="response-note">In billiards, the 25-Hz threshold edge lies at 15.5–16 ms; the local stability screen matches all 22 billiards outcomes. On a second velocity policy, it tracks the shifted onset with zero misses and conservative errors near the edge. It is a local heuristic requiring empirical transfer tests.</p>
+</section>
+<section class="section panel dark-panel citation-panel" id="bibtex"><div class="wrap end-content"><p class="eyebrow light">CITATION</p><h2>BibTeX.</h2><pre id="bibtex-text">@misc{zhu2026oncue,
+  title = {OnCue: Reusing a Humanoid Whole-Body Policy for Precision Manipulation},
+  author = {Zhu, Keqi and Wang, Zhengyao and Li, Zixuan and Xiong, Chenhan and Li, Haoyang and Yan, Liyun and Chen, Yizhi and Cao, Zhanxiang and Gao, Yue},
+  year = {2026},
+  eprint = {2612.16075},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.RO},
+  url = {https://arxiv.org/abs/2612.16075}
+}</pre><button id="copy" class="copy">Copy BibTeX</button></div></section>
+</main>
+<footer><div class="wrap"><div><div class="footer-brand"><strong data-project-name></strong><img src="assets/images/rl2-banner-on-dark.webp" width="640" height="98" alt="RL² Lab — Real Life &amp; Real Learning Lab"></div><p>Background and overhead safety rig defocused; the robot, cue, table and balls are unaltered. The rig remains visible in the rear cycle view, where it crosses the robot, and in the load-bearing Naive Override.</p></div><a href="#top">Back to top ↑</a></div></footer>
+<dialog id="shot-dialog" aria-labelledby="shot-dialog-title"><div class="dialog-head"><div><p class="eyebrow">ACCEPTANCE SESSION</p><h2 id="shot-dialog-title"></h2></div><button id="close-shot" aria-label="Close shot">×</button></div><video id="shot-video" width="640" height="254" controls muted loop playsinline preload="none"></video><p id="shot-dialog-caption" class="caption"></p></dialog>
+<dialog id="framework-dialog" aria-labelledby="framework-title"><div class="framework-dialog-head"><h2 id="framework-title">Framework diagram</h2><div class="zoom-controls"><button id="zoom-out" aria-label="Zoom out">−</button><button id="zoom-reset">Reset</button><button id="zoom-in" aria-label="Zoom in">+</button><button id="framework-close" aria-label="Close diagram">×</button></div></div><p>Pinch or use the controls to zoom. Drag to move the diagram.</p><div id="zoom-viewport" tabindex="0"><img id="zoom-image" src="assets/images/framework.png?v=3.9-abstract" width="4296" height="2040" alt="OnCue feedback correction, task and optional support, fixed policy and plant, with the shot cycle and active modules."></div></dialog>
+</body>
+</html>

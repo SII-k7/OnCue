@@ -1,0 +1,164 @@
+@font-face{font-family:Inter;src:url('../assets/fonts/inter-latin.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+/* Ivory type in a dark room: the cue ball's colour for text, chalk blue for
+   the tip mark and anything you can switch on, felt green only for results. */
+:root{--room:#080b0a;--panel:#0c0f0e;--ivory:#f3efe4;--soft:rgba(243,239,228,.8);--mist:rgba(243,239,228,.64);--hair:rgba(243,239,228,.15);--chalk:#86b6ea;--chalk-deep:#3f7fc4;--felt:#8fd3a8;--miss:#dc9a82;
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ivory);background:var(--room);font-synthesis:none;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+*{box-sizing:border-box}body{margin:0}button,a{font:inherit;color:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--chalk);outline-offset:4px}
+[hidden]{display:none!important}
+h1,h2,p{margin:0}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+/* Avoid one-word last lines where the browser can. */
+.howto dd,.provenance span,.result-caption,.spin-note,.band-note,.simulation-note{text-wrap:pretty}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+
+#experience{position:relative;min-height:100vh;min-height:100svh}
+.viewport{height:100vh;height:100svh;min-height:560px;position:relative;overflow:hidden;transition:width .7s cubic-bezier(.2,.7,.2,1);background:#0a0e0c}
+#table{display:block;width:100%;height:100%;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}#table:active{cursor:grabbing}
+.shade{position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none;background:linear-gradient(180deg,rgba(4,7,6,.8),rgba(4,7,6,.26) 24%,transparent 38%,transparent 54%,rgba(4,7,6,.52) 76%,rgba(4,7,6,.9))}
+/* Until the first frame is drawn: on a slow connection the 3D library takes a while. */
+.loading{position:absolute;top:0;right:0;bottom:0;left:0;display:flex;align-items:center;justify-content:center;padding:0 24px;pointer-events:none;font-size:14px;font-weight:500;letter-spacing:-.005em;text-align:center;color:var(--mist);transition:opacity .45s ease,visibility 0s linear .45s}
+.loading.done{opacity:0;visibility:hidden}
+.loading.failed{color:var(--soft)}
+@media (prefers-reduced-motion:no-preference){
+  .loading:not(.done,.failed){animation:breathe 1.8s ease-in-out infinite}
+  @keyframes breathe{50%{opacity:.45}}
+}
+
+/* Intro: the name, the question, and where the layout comes from. */
+.intro{position:absolute;top:clamp(26px,4vw,54px);left:clamp(24px,5vw,72px);max-width:min(520px,calc(100% - 48px));pointer-events:none}
+.wordmark{pointer-events:auto;display:inline-block;margin-bottom:clamp(24px,3.4vw,44px);font-size:15px;font-weight:640;letter-spacing:-.02em;text-decoration:none;transition:opacity .2s}.wordmark:hover{opacity:.75}
+h1{font-size:clamp(40px,4.6vw,66px);font-weight:420;letter-spacing:-.042em;line-height:1;transition:font-size .5s cubic-bezier(.2,.7,.2,1)}
+.lead{margin-top:16px;font-size:clamp(15.5px,1.25vw,17.5px);line-height:1.45;letter-spacing:-.008em;color:var(--soft)}
+.provenance{display:flex;align-items:center;gap:15px;margin-top:24px;max-width:28rem;font-size:12.5px;line-height:1.55;color:var(--mist)}
+.layout-map{flex:none;width:60px;height:31px;overflow:visible}
+.map-bed{fill:rgba(56,150,92,.3);stroke:rgba(243,239,228,.5);stroke-width:1;vector-effect:non-scaling-stroke}
+.map-white{fill:var(--ivory)}.map-black{fill:#050706;stroke:var(--ivory);stroke-width:1;vector-effect:non-scaling-stroke}
+
+/* Controls: a few lines of instructions, then the cue ball, Fine and Strike. */
+.controls{position:absolute;left:0;right:0;bottom:0;padding:0 clamp(24px,5vw,72px) clamp(26px,3.8vh,42px);display:flex;justify-content:space-between;align-items:flex-end;gap:32px;pointer-events:none}
+.controls>*{pointer-events:auto}
+.howto{margin:0;display:grid;gap:9px;max-width:420px;text-shadow:0 1px 14px rgba(0,0,0,.6)}
+.howto>div{display:grid;grid-template-columns:50px 1fr;column-gap:14px;align-items:baseline}
+.howto dt{font-size:12px;font-weight:500;color:var(--mist)}
+.howto dd{margin:0;font-size:13.5px;line-height:1.5;color:var(--ivory)}
+.howto small{display:block;margin-top:1px;font-size:12px;line-height:1.45;color:var(--mist)}
+kbd{display:inline-flex;align-items:center;justify-content:center;min-width:21px;height:20px;margin:0 1px;padding:0 6px;border:1px solid rgba(243,239,228,.3);border-bottom-width:1.5px;border-radius:5px;background:rgba(243,239,228,.07);font:500 11px/1 Inter,system-ui,sans-serif;color:var(--ivory);vertical-align:1px;text-shadow:none}
+.keys{white-space:nowrap}.keys kbd{padding:0 4px}
+.arrow{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.arrow.r{transform:rotate(180deg)}.arrow.u{transform:rotate(90deg)}.arrow.d{transform:rotate(-90deg)}
+.coarse-pointer{display:none}
+@media (hover:none) and (pointer:coarse){.coarse-pointer{display:inline}.fine-pointer{display:none}}
+.control-actions{display:flex;align-items:center;gap:24px}
+
+/* Spin: an ivory cue ball with a chalk mark, limited to half its radius. */
+.spin-pad{display:flex;align-items:center;gap:14px;border-radius:44px;-webkit-user-select:none;user-select:none}
+.spin-pad svg{flex:none;width:76px;height:76px;display:block;overflow:visible;cursor:crosshair;touch-action:none;filter:drop-shadow(0 8px 16px rgba(0,0,0,.5))}
+.spin-zone{fill:rgba(63,127,196,.07);stroke:rgba(63,127,196,.6);stroke-width:1;stroke-dasharray:1.5 2.6}
+.spin-tick{fill:none;stroke:rgba(52,47,38,.34);stroke-width:1.1;stroke-linecap:round}
+.spin-halo{fill:none;stroke:rgba(63,127,196,.38);stroke-width:1.2}
+.spin-dot{fill:var(--chalk-deep);stroke:#fbf8f0;stroke-width:1.6}
+.spin-label{display:flex;flex-direction:column;gap:1px;min-width:122px;line-height:1.35;text-shadow:0 1px 12px rgba(0,0,0,.6)}
+.spin-title{font-size:12px;color:var(--mist)}
+.spin-value{font-size:13.5px;font-weight:560;color:var(--ivory)}
+.spin-detail{font-size:12px;color:var(--mist);font-variant-numeric:tabular-nums}
+
+.fine{display:inline-flex;align-items:center;gap:9px;height:48px;padding:0 2px;border:0;background:none;font-size:13.5px;font-weight:560;text-shadow:0 1px 12px rgba(0,0,0,.6)}
+.fine small{font-size:12px;font-weight:400;color:var(--mist);font-variant-numeric:tabular-nums}
+.switch{position:relative;flex:none;width:30px;height:18px;border-radius:9px;background:rgba(243,239,228,.14);box-shadow:inset 0 0 0 1px rgba(243,239,228,.3);transition:background .2s,box-shadow .2s}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:12px;height:12px;border-radius:50%;background:var(--ivory);transition:transform .2s cubic-bezier(.2,.7,.2,1)}
+.fine[aria-pressed=true] .switch{background:var(--chalk);box-shadow:none}.fine[aria-pressed=true] .switch::after{transform:translateX(12px);background:#fff}
+
+.strike,.again{display:inline-flex;align-items:center;justify-content:center;gap:14px;height:50px;padding:0 26px;border:0;border-radius:999px;background:var(--ivory);color:#0d100f;font-size:14.5px;font-weight:620;letter-spacing:-.005em;white-space:nowrap;box-shadow:0 10px 26px rgba(0,0,0,.4);transition:background .15s,transform .15s}
+.strike:hover,.again:hover{background:#fffdf7}.strike:active,.again:active{transform:scale(.98)}
+.strike kbd{border-color:rgba(13,16,15,.2);background:rgba(13,16,15,.05);color:rgba(13,16,15,.6);vertical-align:0}
+
+/* One arrival when the page opens. */
+@media (prefers-reduced-motion:no-preference){
+  .intro>*,.controls{animation:arrive .9s cubic-bezier(.2,.7,.2,1) backwards}
+  .intro h1{animation-delay:.06s}.lead{animation-delay:.14s}.provenance{animation-delay:.22s}.controls{animation-delay:.34s}
+  @keyframes arrive{from{opacity:0;transform:translateY(6px)}}
+}
+
+.lead,.provenance,.controls{transition:opacity .35s ease}
+body.revealing .viewport,body.revealed .viewport{width:calc(100% - 460px)}
+body.revealing .lead,body.revealing .provenance,body.revealing .controls,body.revealed .lead,body.revealed .provenance,body.revealed .controls{opacity:0;pointer-events:none}
+body.revealing .controls *,body.revealed .controls *{pointer-events:none}
+body.revealing h1,body.revealed h1{font-size:32px}body.revealing .wordmark,body.revealed .wordmark{margin-bottom:16px}
+
+/* Result: a scorecard beside the table. */
+.result{position:absolute;right:0;top:0;bottom:0;width:460px;background:var(--panel);overflow:auto;border-left:1px solid var(--hair)}
+.result-inner{padding:clamp(28px,4.4vh,48px) 44px 28px}
+.result-kicker{margin-bottom:12px;font-size:12.5px;color:var(--mist);font-variant-numeric:tabular-nums}
+.result h2{font-size:clamp(34px,4.4vh,44px);font-weight:420;letter-spacing:-.04em;line-height:1.04}
+.result-caption{margin-top:10px;font-size:14px;line-height:1.55;color:var(--soft)}
+.legend{list-style:none;display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0 0;padding:0;font-size:12px;color:var(--mist)}
+.legend li{display:flex;align-items:center;gap:7px}
+.legend i{display:inline-block;width:16px;height:2px;border-radius:1px;background:#eaf3ed}.legend .legend-ideal{background:#80dfaa}.legend .legend-band{height:8px;border-radius:2px;background:#4b8061}
+.figures{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px;padding:17px 0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+.figures div{display:flex;flex-direction:column;gap:4px}
+.figures span{font-size:12px;color:var(--mist)}
+.figures strong{font-size:34px;font-weight:420;letter-spacing:-.035em;line-height:1.1;font-variant-numeric:tabular-nums}
+.figures small{font-size:12.5px;color:var(--mist)}
+.spin-note{display:flex;gap:12px;align-items:flex-start;margin-top:15px;font-size:12.5px;line-height:1.55;color:var(--soft)}
+.spin-note svg{flex:none;width:22px;height:22px;margin-top:1px}
+.mini-zone{fill:none;stroke:rgba(63,127,196,.6);stroke-width:.6;stroke-dasharray:.8 1.2}.mini-dot{fill:var(--chalk-deep);stroke:#fbf8f0;stroke-width:.8}
+.strip{margin:20px 0 0}
+.strip figcaption{font-size:13px;color:var(--soft)}
+#error-strip{width:100%;height:auto;display:block;margin-top:4px;overflow:visible;font-family:inherit;font-variant-numeric:tabular-nums}
+.band-note{margin-top:6px;font-size:12px;line-height:1.55;color:var(--mist)}
+.scorecard{width:100%;margin-top:18px;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
+.scorecard th,.scorecard td{padding:9px 0;text-align:right;border-top:1px solid var(--hair);font-weight:400}
+.scorecard thead th{padding-top:0;border-top:0;font-size:12px;color:var(--mist)}
+.scorecard th[scope=row]{text-align:left;color:var(--soft)}
+.scorecard td{width:31%;color:var(--ivory)}
+.scorecard .you th,.scorecard .you td{color:var(--ivory);font-weight:600}
+.scorecard .na{color:var(--mist)}
+.again{width:100%;margin-top:20px}
+.simulation-note{margin-top:14px;font-size:11.5px;line-height:1.55;color:var(--mist)}
+
+footer{background:var(--room);border-top:1px solid var(--hair);min-height:92px;display:flex;align-items:center;gap:30px;padding:22px clamp(24px,5vw,72px);font-size:11.5px;color:var(--mist)}
+footer a{white-space:nowrap;color:var(--ivory);text-decoration:none}footer a:hover{text-decoration:underline;text-underline-offset:3px}
+footer p{line-height:1.6;flex:1}footer img{width:125px;height:auto}
+
+@media(max-width:1100px) and (min-width:901px){.howto{max-width:380px}.howto dd{font-size:13px}.control-actions{gap:18px}.spin-label{min-width:112px}.fine small{display:none}}
+@media(max-width:900px){
+  .viewport{min-height:0}
+  .intro{top:22px;left:20px;max-width:calc(100% - 40px)}
+  .wordmark{margin-bottom:18px;font-size:14px}
+  h1{font-size:40px}.lead{margin-top:10px;font-size:14.5px}
+  .provenance{margin-top:14px;gap:12px;font-size:12px}.layout-map{width:50px;height:26px}
+  .desktop-hint{display:none}
+  /* On a phone the controls sit on one frosted sheet so text never lands on the cue. */
+  .controls{flex-direction:column;align-items:stretch;gap:14px;padding:15px 16px calc(16px + env(safe-area-inset-bottom));background:rgba(9,12,11,.74);-webkit-backdrop-filter:blur(18px) saturate(120%);backdrop-filter:blur(18px) saturate(120%);border-top:1px solid var(--hair)}
+  .howto{max-width:none;gap:6px;text-shadow:none}.howto>div{grid-template-columns:46px 1fr;column-gap:10px}
+  .howto dt{font-size:11.5px}.howto dd{font-size:13px;line-height:1.4}.howto small{font-size:11.5px}
+  .control-actions{gap:14px}
+  .spin-pad{gap:10px;flex:1;min-width:0}.spin-pad svg{width:52px;height:52px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.45))}
+  .spin-label{min-width:0;text-shadow:none}.spin-value{font-size:13px}.spin-detail{font-size:11.5px}
+  .fine{height:48px;text-shadow:none}.fine small{display:none}
+  .strike{height:48px;padding:0 24px}
+  body.revealing .viewport,body.revealed .viewport{width:100%;height:43vh;height:43svh;min-height:300px}
+  body.revealing .intro,body.revealed .intro{top:18px}body.revealing h1,body.revealed h1{font-size:24px}body.revealing .wordmark,body.revealed .wordmark{margin-bottom:8px}
+  .result{position:relative;width:100%;border-left:0;border-top:1px solid var(--hair);overflow:visible}
+  .result-inner{padding:24px 22px 26px}.result h2{font-size:34px}
+  .figures{gap:16px;margin-top:20px;padding:16px 0}.figures strong{font-size:28px}
+  .strip{margin-top:22px}.scorecard{margin-top:20px}.again{margin-top:22px}
+  footer{align-items:flex-start;flex-wrap:wrap;gap:12px 20px;padding:20px 22px}footer p{flex:1 1 70%;order:3}footer img{margin-left:auto;width:110px}
+}
+@media(max-width:900px) and (max-height:700px){.howto small{display:none}.provenance{display:none}}
+/* Shorter laptop screens: keep the whole scorecard in view. */
+@media(min-width:901px) and (max-height:820px){
+  .result-inner{padding:26px 40px 22px}.result h2{font-size:36px}.legend{margin-top:10px}
+  .figures{margin-top:14px;padding:12px 0}.figures strong{font-size:30px}
+  .spin-note{margin-top:12px}.strip{margin-top:14px}.scorecard{margin-top:12px}.scorecard th,.scorecard td{padding:6px 0}
+  .again{height:44px;margin-top:14px}.simulation-note{margin-top:10px}
+}
+/* Phones held sideways: one line of instructions so the cue ball stays in view. */
+@media(max-width:900px) and (max-height:500px){
+  .intro{top:14px;left:max(20px,env(safe-area-inset-left))}.wordmark{margin-bottom:10px}h1{font-size:30px}.lead{margin-top:6px;font-size:13.5px}
+  .controls{gap:10px;padding:10px max(16px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+  .howto{display:flex;flex-wrap:wrap;gap:4px 24px}.howto>div{display:flex;gap:8px}.howto dd{font-size:12.5px}
+  .spin-pad svg{width:44px;height:44px}.fine,.strike{height:44px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation:none!important}}

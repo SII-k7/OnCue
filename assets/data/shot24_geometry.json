@@ -1,0 +1,203 @@
+{
+  "description": "Median starting positions from all 24 hardware shots; table-frame coordinates in metres.",
+  "frame": {
+    "origin": "playing-surface corner",
+    "x": "along table length",
+    "y": "across table width",
+    "z": "up"
+  },
+  "table": {
+    "playing_length_m": 1.495,
+    "playing_width_m": 0.73,
+    "outer_length_m": 1.58,
+    "outer_width_m": 0.815
+  },
+  "pockets_m": {
+    "corner_0": [
+      0.0,
+      0.0
+    ],
+    "corner_1": [
+      1.495,
+      0.0
+    ],
+    "corner_2": [
+      0.0,
+      0.73
+    ],
+    "corner_3": [
+      1.495,
+      0.73
+    ],
+    "middle_0": [
+      0.7475,
+      0.0
+    ],
+    "middle_1": [
+      0.7475,
+      0.73
+    ]
+  },
+  "ball_radius_m": 0.028575,
+  "pocket_diameter_m": 0.075,
+  "paper_clearance_mm": 9,
+  "white_m": [
+    0.4507825031676047,
+    0.22809475350634179
+  ],
+  "black_m": [
+    1.3525540380492527,
+    0.5932789994838701
+  ],
+  "target_pocket": "corner_3",
+  "ghost_m": [
+    1.3113228307320215,
+    0.5537048912416936
+  ],
+  "ball_centres_distance_m": 0.9729087493865902,
+  "white_to_ghost_m": 0.9200823969410069,
+  "ghost_direction_deg": 20.7255754100781,
+  "cut_angle_deg": 23.099607360677744,
+  "black_to_pocket_m": 0.19744235629217297,
+  "pocket_band_half_deg": 0.56,
+  "valid_hardware_shots": [
+    {
+      "speed_m_s": 0.8,
+      "shot": 1,
+      "error_deg": 0.424219,
+      "pocketed": true
+    },
+    {
+      "speed_m_s": 0.8,
+      "shot": 2,
+      "error_deg": -0.287963,
+      "pocketed": true
+    },
+    {
+      "speed_m_s": 0.8,
+      "shot": 3,
+      "error_deg": -0.125509,
+      "pocketed": true
+    },
+    {
+      "speed_m_s": 0.8,
+      "shot": 4,
+      "error_deg": -0.366992,
+      "pocketed": true
+    },
+    {
+      "speed_m_s": 0.8,
+      "shot": 5,
+      "error_deg": 0.925524,
+      "pocketed": false
+    },
+    {
+      "speed_m_s": 0.8,
+      "shot": 6,
+      "error_deg": -0.174283,
+      "pocketed": true
+    },
+    {
+      "speed_m_s": 0.9,
+      "shot": 1,
+      "error_deg": 0.636029,
+      "pocketed": true
+    },
+    {
+      "speed_m_s": 0.9,
+      "shot": 2,
+      "error_deg": 0.029888,
+      "pocketed": true
+    },
+    {
+      "speed_m_s": 0.9,
+      "shot": 3,
+      "error_deg": 0.961927,
+      "pocketed": true
+    },
+    {
+      "speed_m_s": 0.9,
+      "shot": 4,
+      "error_deg": 0.334783,
+      "pocketed": true
+    },
+    {
+      "speed_m_s": 0.9,
+      "shot": 5,
+      "error_deg": 2.745814,
+      "pocketed": false
+    },
+    {
+      "speed_m_s": 0.9,
+      "shot": 6,
+      "error_deg": -0.081219,
+      "pocketed": true
+    },
+    {
+      "speed_m_s": 0.9,
+      "shot": 7,
+      "error_deg": 0.487164,
+      "pocketed": true
+    },
+    {
+      "speed_m_s": 0.9,
+      "shot": 8,
+      "error_deg": 4.190848,
+      "pocketed": false
+    },
+    {
+      "speed_m_s": 0.9,
+      "shot": 9,
+      "error_deg": 0.715353,
+      "pocketed": true
+    },
+    {
+      "speed_m_s": 0.9,
+      "shot": 10,
+      "error_deg": 0.664887,
+      "pocketed": false
+    },
+    {
+      "speed_m_s": 0.9,
+      "shot": 11,
+      "error_deg": -0.283753,
+      "pocketed": true
+    },
+    {
+      "speed_m_s": 0.9,
+      "shot": 12,
+      "error_deg": -0.097153,
+      "pocketed": true
+    },
+    {
+      "speed_m_s": 1.0,
+      "shot": 1,
+      "error_deg": 0.382093,
+      "pocketed": true
+    },
+    {
+      "speed_m_s": 1.0,
+      "shot": 2,
+      "error_deg": 0.506039,
+      "pocketed": true
+    },
+    {
+      "speed_m_s": 1.0,
+      "shot": 3,
+      "error_deg": 0.303208,
+      "pocketed": true
+    },
+    {
+      "speed_m_s": 1.0,
+      "shot": 5,
+      "error_deg": -0.614675,
+      "pocketed": false
+    },
+    {
+      "speed_m_s": 1.0,
+      "shot": 6,
+      "error_deg": 0.369325,
+      "pocketed": true
+    }
+  ]
+}

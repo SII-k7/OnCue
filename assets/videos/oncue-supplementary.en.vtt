@@ -1,0 +1,100 @@
+WEBVTT
+
+00:19.000 --> 00:23.832
+Arm commands return as joint feedback, causing a fixed
+policy to resist the task.
+
+00:23.832 --> 00:31.829
+With Naive Override, none of three harness shots passed;
+on the third, the robot lifted both feet and was
+automatically disabled.
+
+00:31.829 --> 00:35.523
+With OnCue, all three passed with planted feet.
+
+00:35.523 --> 00:43.575
+In simulation at one meter per second, peak pelvis
+excursion fell from forty-two point nine to seven point
+one millimeters.
+
+00:44.000 --> 00:48.838
+OnCue reuses a fixed whole-body policy beside an
+independent arm controller.
+
+00:48.838 --> 00:56.014
+A causal joint-response model predicts command-induced
+motion and subtracts it from measured joint positions and
+velocities.
+
+00:56.014 --> 00:58.408
+Physical IMU feedback stays untouched.
+
+00:58.408 --> 01:02.148
+A task path and optional torso support complete the loop.
+
+01:03.000 --> 01:08.396
+A smooth ramp blends the arm override in and out.
+
+01:08.396 --> 01:12.042
+These close-ups show four separate strokes, not
+simultaneous views.
+
+01:12.042 --> 01:17.561
+The robot stands, bends to aim, drives the cue forward and
+returns, then rises.
+
+01:17.561 --> 01:21.793
+The bridge hand anchors the cue while the arm controller
+guides the striking arm.
+
+01:22.000 --> 01:29.657
+With onboard sensing, the robot pocketed eighteen of
+twenty-four shots across three commanded speeds on the
+real Unitree G1.
+
+01:29.657 --> 01:33.068
+At quarter speed, the cue strikes and the ball drops.
+
+01:35.929 --> 01:38.935
+The wall shows every trial, misses included.
+
+01:38.935 --> 01:42.939
+These acceptance trials are separate from the close-up
+demonstrations.
+
+01:43.000 --> 01:46.123
+Joint-feedback correction enables optional torso support.
+
+01:46.123 --> 01:55.955
+In billiards simulation, activating support nearly halves
+pelvis sway, from eight point two one to four point three
+one millimeters RMS across the evaluated conditions.
+
+01:57.000 --> 02:07.744
+Without retraining, the same arm response model transfers
+across three additional controllers: squat drawing, standing
+reach, and push-resistant holding.
+
+02:07.744 --> 02:16.130
+Across these tasks, Naive Override produced two hundred
+sixty-six falls in three hundred runs; with OnCue, none
+fell.
+
+02:21.000 --> 02:25.650
+The retrained body falls in a third of out-of-range
+reaching trials.
+
+02:29.000 --> 02:31.860
+Response time trades conflict against oscillation.
+
+02:31.860 --> 02:39.501
+If the model is too slow, conflict returns; too fast, and
+alternating commands can trigger twenty-five-hertz oscillation.
+
+02:39.501 --> 02:43.670
+A local stability screen validates candidate response
+times before deployment.
+
+02:47.000 --> 02:52.550
+OnCue: reusing a humanoid whole-body policy for precision
+manipulation.
