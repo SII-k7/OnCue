@@ -4,6 +4,8 @@
   const sticky=document.querySelector('.sticky-nav'), hero=document.getElementById('top');
   const supplementary=document.getElementById('supplementary-video');
   const supplementaryPlay=document.getElementById('supplementary-play');
+  // Keep native controls as the HTML fallback. Show them once playback starts.
+  supplementary.controls = false;
   let filmPlaying=false;
   // Also catch play requests already in flight when the film starts.
   document.addEventListener('play',event=>{if(filmPlaying&&event.target instanceof HTMLVideoElement&&event.target!==supplementary)event.target.pause()},true);
@@ -34,79 +36,136 @@
   const mobileHero=[document.getElementById('hero-rear'),document.getElementById('hero-front')];
   const rearHero=document.getElementById('v5-rear'),frontHero=document.getElementById('v5-front'),gridMovie=document.getElementById('v5-grid'),headOnHero=document.getElementById('v7-head-on');
   const allHero=[...mobileHero,rearHero,frontHero,gridMovie,headOnHero],segmentLabel=document.querySelector('.v5-segment-label');
-  let heroGeneration=0,heroFrame=0,heroVisible=true;
-  async function prepareHero(video){
-    if (!video.getAttribute('src')) {video.src=await movieUrl(video.dataset.heroSrc);video.load()}
-    if (video.readyState<1) await new Promise((resolve,reject)=>{video.addEventListener('loadedmetadata',resolve,{once:true});video.addEventListener('error',reject,{once:true})});
-  }
-  async function startHero(){
-    const generation=++heroGeneration;cancelAnimationFrame(heroFrame);allHero.forEach(video=>video.pause());
-    if(reducedMotion.matches){allHero.forEach(video=>{video.removeAttribute('src');video.load()});return;}
-    if(!heroVisible||document.hidden||filmPlaying)return;
-    try {
-      if(mobileView.matches){
-        await Promise.all(mobileHero.map(prepareHero));if(generation!==heroGeneration)return;
-        await Promise.all(mobileHero.filter(video=>{const r=video.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight}).map(video=>video.play()));return;
-      }
-      if(gridHero){
-        await prepareHero(gridMovie);if(generation!==heroGeneration)return;
-        await gridMovie.play();return;
-      }
-      if(v7Hero){
-        if(!headOnHero.poster)headOnHero.poster=headOnHero.dataset.heroPoster;
-        const sequence=[rearHero,frontHero,headOnHero],labels=['Rear three-quarter · stroke','Front · pocket','Head-on · cue-ball stroke'],starts=[0,0,6.9];
-        await Promise.all(sequence.map(prepareHero));if(generation!==heroGeneration)return;
-        let index=0,transitioning=false;sequence.forEach((video,i)=>video.classList.toggle('active',i===0));
-        sequence[0].currentTime=0;segmentLabel.textContent=labels[0];await sequence[0].play();
-        function tickV7(){
-          if(generation!==heroGeneration)return;
-          const active=sequence[index],next=(index+1)%sequence.length,standby=sequence[next];
-          const end=index===2?14.2:active.duration;
-          if(!transitioning&&!active.paused&&end&&active.currentTime>=end-.6){
-            transitioning=true;standby.currentTime=starts[next];
-            standby.play().then(()=>{
-              if(generation!==heroGeneration)return;
-              standby.classList.add('active');active.classList.remove('active');segmentLabel.textContent=labels[next];
-              setTimeout(()=>{if(generation!==heroGeneration)return;active.pause();index=next;transitioning=false},600);
-            }).catch(()=>{transitioning=false});
-          }
-          heroFrame=requestAnimationFrame(tickV7);
-        }
-        heroFrame=requestAnimationFrame(tickV7);return;
-      }
-      await Promise.all([prepareHero(rearHero),prepareHero(frontHero)]);if(generation!==heroGeneration)return;
-      let active=rearHero,standby=frontHero,transitioning=false;
-      active.currentTime=0;active.classList.add('active');standby.classList.remove('active');
-      segmentLabel.textContent='Rear three-quarter · stroke';await active.play();
-      function tick(){
-        if(generation!==heroGeneration)return;
-        if(!transitioning&&!active.paused&&active.duration&&active.currentTime>=active.duration-.6){
-          transitioning=true;standby.currentTime=0;
-          standby.play().then(()=>{
-            if(generation!==heroGeneration)return;
-            standby.classList.add('active');active.classList.remove('active');
-            segmentLabel.textContent=standby===rearHero?'Rear three-quarter · stroke':'Front · pocket';
-            setTimeout(()=>{if(generation!==heroGeneration)return;active.pause();[active,standby]=[standby,active];transitioning=false},600);
-          }).catch(()=>{transitioning=false});
-        }
-        heroFrame=requestAnimationFrame(tick);
-      }
-      heroFrame=requestAnimationFrame(tick);
-    } catch(_){ /* The processed poster remains visible if local loading fails. */ }
-  }
-  window.heroReady=startHero();
-  for(const preference of [mobileView,reducedMotion])preference.addEventListener('change',()=>{window.heroReady=startHero()});
-  new IntersectionObserver(([entry])=>{heroVisible=entry.isIntersecting;window.heroReady=startHero()},{threshold:0}).observe(hero);
-  const mobileHeroObserver=new IntersectionObserver(entries=>{if(!mobileView.matches)return;entries.forEach(({target,isIntersecting})=>{if(isIntersecting&&heroVisible&&!document.hidden&&!filmPlaying&&!reducedMotion.matches&&target.getAttribute('src'))target.play().catch(()=>{});else target.pause()})});mobileHero.forEach(video=>mobileHeroObserver.observe(video));
-  document.addEventListener('visibilitychange',()=>{window.heroReady=startHero()});
+  const sequence = v7Hero ? [rearHero, frontHero, headOnHero] : [rearHero, frontHero];
+  const labels = ['Rear three-quarter · stroke', 'Front · pocket', 'Head-on · cue-ball stroke'];
+  const starts = [1.8, 0, 6.9];
+  const takes = document.getElementById('takes'), toggle = document.getElementById('film-toggle');
+  const swap = document.querySelector('.swap-angle');
+  let heroGeneration = 0, heroFrame = 0, heroVisible = true, userPaused = false;
+  let takeIndex = 0, insetFront = true;
 
+  function markTake(index) {
+    segmentLabel.textContent = labels[index];
+    [...takes.children].forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+    sequence.forEach((video, i) => video.classList.toggle('active', i === index));
+  }
+  function showInset() {
+    hero.classList.toggle('front-view', !insetFront);
+    segmentLabel.textContent = labels[insetFront ? 0 : 1];
+    swap.setAttribute('aria-label', insetFront ? 'Switch to front view' : 'Switch to rear view');
+  }
+  swap.addEventListener('click', () => { insetFront = !insetFront; showInset(); });
+  sequence.forEach((video, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.setAttribute('aria-label', labels[index]);
+    button.addEventListener('click', () => {
+      takeIndex = index;
+      if (video.readyState) video.currentTime = starts[index];
+      window.heroReady = startHero();
+    });
+    takes.append(button);
+  });
+  toggle.addEventListener('click', () => {
+    userPaused = !userPaused;
+    toggle.setAttribute('aria-label', userPaused ? 'Play background video' : 'Pause background video');
+    toggle.classList.toggle('paused', userPaused);
+    window.heroReady = startHero();
+  });
+
+  // Stream the fast-start files directly. The first view can play while the next one buffers.
+  function prepareHero(video, start = 0) {
+    if (video.readyState >= 1) return Promise.resolve();
+    return new Promise((resolve, reject) => {
+      video.addEventListener('loadedmetadata', () => {
+        if (start) video.currentTime = start;
+        resolve();
+      }, {once:true});
+      video.addEventListener('error', reject, {once:true});
+      video.preload = 'auto';
+      video.src = video.dataset.heroSrc;
+    });
+  }
+
+  async function startHero() {
+    const generation = ++heroGeneration;
+    cancelAnimationFrame(heroFrame);
+    allHero.forEach(video => video.pause());
+    const mobile = mobileView.matches;
+    const visible = mobile ? mobileHero : gridHero ? [gridMovie] : sequence;
+    visible.forEach(video => { if (video.dataset.heroPoster) video.poster = video.dataset.heroPoster; });
+    if (mobile) showInset();
+    else if (!gridHero) markTake(takeIndex);
+    if (reducedMotion.matches) {
+      allHero.forEach(video => {
+        if (video.hasAttribute('src')) { video.removeAttribute('src'); video.load(); }
+      });
+      return;
+    }
+    if (!heroVisible || document.hidden || filmPlaying || userPaused) return;
+    try {
+      if (mobile || gridHero) {
+        await Promise.all(visible.map(async (video, i) => {
+          await prepareHero(video, mobile && !i ? 3.1 : 0);
+          if (generation === heroGeneration && inView(video)) await video.play();
+        }));
+        return;
+      }
+      await Promise.all(sequence.map(async (video, i) => {
+        await prepareHero(video, starts[i]);
+        if (generation === heroGeneration && i === takeIndex) await video.play();
+      }));
+      if (generation !== heroGeneration) return;
+      let changing = false;
+      function tick() {
+        if (generation !== heroGeneration) return;
+        const active = sequence[takeIndex];
+        const end = takeIndex === 2 ? 14.2 : active.duration;
+        const progress = (active.currentTime - starts[takeIndex]) / (end - starts[takeIndex]);
+        takes.children[takeIndex].style.setProperty('--progress', Math.min(1, progress));
+        if (!changing && active.currentTime >= end - .36) {
+          changing = true;
+          const next = (takeIndex + 1) % sequence.length, standby = sequence[next];
+          standby.currentTime = starts[next];
+          standby.play().then(() => {
+            if (generation !== heroGeneration) return;
+            takeIndex = next;
+            markTake(next);
+            setTimeout(() => {
+              if (generation !== heroGeneration) return;
+              active.pause();
+              changing = false;
+            }, 360);
+          }).catch(() => { changing = false; });
+        }
+        heroFrame = requestAnimationFrame(tick);
+      }
+      heroFrame = requestAnimationFrame(tick);
+    } catch (_) { /* A blocked autoplay leaves the processed frame in place. */ }
+  }
+  window.heroReady = startHero();
+  for (const preference of [mobileView, reducedMotion]) preference.addEventListener('change', () => { window.heroReady = startHero(); });
+  new IntersectionObserver(([entry]) => {
+    if (heroVisible === entry.isIntersecting) return;
+    heroVisible = entry.isIntersecting;
+    window.heroReady = startHero();
+  }).observe(hero);
+  const mobileHeroObserver = new IntersectionObserver(entries => {
+    if (!mobileView.matches) return;
+    entries.forEach(({target, isIntersecting}) => {
+      if (isIntersecting && heroVisible && !document.hidden && !userPaused && !filmPlaying && !reducedMotion.matches && target.readyState) target.play().catch(() => {});
+      else if (!isIntersecting) target.pause();
+    });
+  });
+  mobileHero.forEach(video => mobileHeroObserver.observe(video));
+  document.addEventListener('visibilitychange', () => { window.heroReady = startHero(); });
   const simCards = [
     {id:'drawing', title:'Squat drawing', note:'Selected raw-fall example', stop:3.36, recorded:'10.86 s'},
     {id:'reach', title:'Standing reach', note:'Same initial condition', stop:5.76, recorded:'9.76 s'},
     {id:'hold', title:'Push-resistant holding', note:'Turning with lateral pushes', stop:5.34, recorded:'11.34 s'}
   ];
   function simCard(item, left='OnCue', right='Naive Override') {
-    const panels = ['ours','comparison'].map((side,index) => `<div class="sim-panel ${index?'raw-panel':''}"><video data-src="assets/videos/${item.id}-${side}.mp4" poster="assets/videos/${item.id}-${side}.jpg" data-pair="${item.id}" ${index && item.stop!==undefined?`data-stop="${item.stop}"`:''} autoplay muted loop playsinline preload="none" width="720" height="720" aria-label="${item.title}: ${index?right:left}"></video><span class="sim-label">${index?right:left}</span>${index && item.recorded?`<span class="stop-label" hidden>Recording ends at ${item.recorded} · final frame held</span>`:''}</div>`).join('');
+    const panels = ['ours','comparison'].map((side,index) => `<div class="sim-panel ${index?'raw-panel':''}"><video data-src="assets/videos/${item.id}-${side}.mp4" poster="assets/videos/${item.id}-${side}.jpg" data-pair="${item.id}" ${index && item.stop!==undefined?`data-stop="${item.stop}"`:''} muted loop playsinline preload="none" width="720" height="720" aria-label="${item.title}: ${index?right:left}"></video><span class="sim-label">${index?right:left}</span>${index && item.recorded?`<span class="stop-label" hidden>Recording ends at ${item.recorded} · final frame held</span>`:''}</div>`).join('');
     return `<article class="sim-card"><div class="sim-card-head"><h3>${item.title}</h3><span>${item.note}</span></div><div class="sim-pair">${panels}</div></article>`;
   }
   document.getElementById('skills-videos').innerHTML=simCards.map((c,i)=>simCard(c).replace('<article class="sim-card">',`<article class="sim-card" id="task-panel-${i}" role="tabpanel" aria-labelledby="task-tab-${i}" ${i?'hidden':''}>`)).join('');
@@ -126,7 +185,7 @@
     tiles.appendChild(button);
   });
   const dialog=document.getElementById('shot-dialog'), shotVideo=document.getElementById('shot-video');
-  tiles.addEventListener('click',async e=>{const tile=e.target.closest('.shot-tile');if(!tile)return;const shot=shots[+tile.dataset.index],outcome=shot.miss?'Missed':'Pocketed',path=`assets/videos/shot-${shot.id}.mp4`;document.getElementById('shot-dialog-title').textContent=`${shot.speed} m/s · shot ${shot.number} · ${outcome.toLowerCase()}`;document.getElementById('shot-dialog-caption').textContent=shot.id===8319?'Impact timing is approximate.':'Outcome scored by the operator.';shotVideo.poster=`assets/videos/shot-${shot.id}.jpg`;shotVideo.dataset.request=path;dialog.showModal();try{const source=await movieUrl(path);if(!dialog.open||shotVideo.dataset.request!==path)return;shotVideo.src=source;shotVideo.load();shotVideo.play().catch(()=>{})}catch(_){document.getElementById('shot-dialog-caption').textContent='The shot could not be loaded.'}});
+  tiles.addEventListener('click',async e=>{const tile=e.target.closest('.shot-tile');if(!tile)return;const shot=shots[+tile.dataset.index],outcome=shot.miss?'Missed':'Pocketed',path=`assets/videos/shot-${shot.id}.mp4`;document.getElementById('shot-dialog-title').textContent=`${shot.speed} m/s · shot ${shot.number} · ${outcome.toLowerCase()}`;document.getElementById('shot-dialog-caption').textContent=shot.id===8319?'Impact timing is approximate.':'Outcome scored by the operator.';shotVideo.poster=`assets/videos/shot-${shot.id}.jpg`;shotVideo.dataset.request=path;dialog.showModal();try{const source=await movieUrl(path);if(!dialog.open||shotVideo.dataset.request!==path)return;shotVideo.src=source;shotVideo.load();if(!reducedMotion.matches)shotVideo.play().catch(()=>{})}catch(_){document.getElementById('shot-dialog-caption').textContent='The shot could not be loaded.'}});
   document.getElementById('close-shot').addEventListener('click',()=>dialog.close());
   dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
   dialog.addEventListener('close',()=>{shotVideo.pause();delete shotVideo.dataset.request;shotVideo.removeAttribute('src');shotVideo.load()});
@@ -139,7 +198,19 @@
   }
   function paintWall(){if(!layout)return;const source=mosaic.readyState>=2?mosaic:poster;if(!source.videoWidth&&!source.naturalWidth)return;const {cols,gap,cell,h,dpr}=layout;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,canvas.width/dpr,canvas.height/dpr);shots.forEach((_,i)=>{const sx=(i%6)*320,sy=Math.floor(i/6)*126,dx=(i%cols)*(cell+gap),dy=Math.floor(i/cols)*(h+gap);ctx.save();ctx.beginPath();ctx.roundRect(dx,dy,cell,h,8);ctx.clip();ctx.drawImage(source,sx,sy,320,126,dx,dy,cell,h);ctx.restore()});}
   poster.addEventListener('load',fitWall);mosaic.addEventListener('loadeddata',paintWall);window.addEventListener('resize',fitWall);fitWall();
-  function animateWall(){if(!mosaic.paused&&!mosaic.ended)paintWall();requestAnimationFrame(animateWall)}requestAnimationFrame(animateWall);
+  // Decode once for all 24 tiles, and repaint only when a new frame arrives.
+  let wallFrame;
+  function stopWall(){
+    if(mosaic.cancelVideoFrameCallback)mosaic.cancelVideoFrameCallback(wallFrame);
+    else cancelAnimationFrame(wallFrame);
+  }
+  function animateWall(){
+    if(mosaic.paused || mosaic.ended || reducedMotion.matches)return;
+    paintWall();
+    wallFrame=mosaic.requestVideoFrameCallback ? mosaic.requestVideoFrameCallback(animateWall) : requestAnimationFrame(animateWall);
+  }
+  mosaic.addEventListener('pause',stopWall);
+  mosaic.addEventListener('play',animateWall);
 
   const views={
     side:{label:'Side',src:'assets/videos/cycle-side-v7.mp4',poster:'assets/videos/cycle-side-v7.jpg',times:[[0,5.6],[5.6,11.5],[11.5,16],[16,23.6]]},
@@ -161,7 +232,9 @@
       const url=await movieUrl(view.src);if(request!==cycleRequest||!cycleVisible)return;
       if(cycle.getAttribute('src')!==url){cycle.pause();cycle.poster=view.poster;cycle.src=url;cycle.load()}
       if(cycle.readyState<1)await new Promise((resolve,reject)=>{cycle.addEventListener('loadedmetadata',resolve,{once:true});cycle.addEventListener('error',reject,{once:true})});
-      if(request!==cycleRequest||!cycleVisible)return;cycle.currentTime=start;await cycle.play();
+      if(request!==cycleRequest||!cycleVisible)return;
+      cycle.currentTime=start;
+      if(!reducedMotion.matches)await cycle.play();
     }catch(_){/* Keep the processed poster visible on a local playback failure. */}
   }
   function selectPhase(i){selected=i;tabs.forEach((tab,j)=>{tab.id=`cycle-tab-${j}`;tab.setAttribute('aria-controls','cycle-panel');tab.setAttribute('aria-selected',String(i===j));tab.tabIndex=i===j?0:-1});document.getElementById('cycle-panel').setAttribute('aria-labelledby',`cycle-tab-${i}`);document.getElementById('cycle-chips').innerHTML=phases[i].chips.map(([cls,label])=>`<span class="chip ${cls}">${label}</span>`).join('');document.getElementById('cycle-description').textContent=phases[i].text;if(cycleVisible)showCycle()}
@@ -172,10 +245,33 @@
 
   const movies=document.querySelectorAll('video[data-src]');
   function inView(element){const r=element.getBoundingClientRect();return !document.hidden&&!element.closest('[hidden]')&&r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth}
-  const startMovie=async video=>{if(filmPlaying)return;if(!video.getAttribute('src')){if(video.dataset.loading)return;video.dataset.loading='true';try{video.src=video.dataset.pair?await movieUrl(video.dataset.src):video.dataset.src;video.load()}catch(_){return}finally{delete video.dataset.loading}}if(filmPlaying||!inView(video===mosaic?canvas.parentElement:video))return;video.muted=true;video.play().catch(()=>{})};
+  async function startMovie(video) {
+    if(filmPlaying || reducedMotion.matches) return;
+    if(!video.getAttribute('src')){
+      if(video.dataset.loading)return;
+      video.dataset.loading='true';
+      try { video.src=video.dataset.pair?await movieUrl(video.dataset.src):video.dataset.src;video.load(); }
+      catch(_) { return; }
+      finally { delete video.dataset.loading; }
+    }
+    if(filmPlaying || reducedMotion.matches || !inView(video===mosaic?canvas.parentElement:video))return;
+    video.muted=true;
+    video.play().catch(()=>{});
+  }
+  reducedMotion.addEventListener('change', () => {
+    if (reducedMotion.matches) shotVideo.pause();
+    movies.forEach(video => {
+      if (reducedMotion.matches) video.pause();
+      else if (inView(video === mosaic ? canvas.parentElement : video)) {
+        if (video === cycle) showCycle();
+        else startMovie(video);
+      }
+    });
+  });
   if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>entries.forEach(e=>{const video=e.target===canvas.parentElement?mosaic:e.target;if(video===cycle){cycleVisible=e.isIntersecting&&!document.hidden;if(cycleVisible)showCycle();else{cycleRequest++;cycle.pause()}}else if(e.isIntersecting&&!document.hidden)startMovie(video);else video.pause()}));movies.forEach(v=>observer.observe(v===mosaic?canvas.parentElement:v))}else{cycleVisible=true;showCycle();movies.forEach(v=>{if(v!==cycle)startMovie(v)})}
   document.addEventListener('visibilitychange',()=>{if(document.hidden){movies.forEach(v=>v.pause());cycleVisible=false;cycleRequest++}else{movies.forEach(v=>{if(inView(v===mosaic?canvas.parentElement:v)){if(v===cycle){cycleVisible=true;showCycle()}else startMovie(v)}})}});
   supplementary.addEventListener('play',()=>{
+    supplementary.controls=true;
     supplementaryPlay.hidden=true;
     if(filmPlaying)return;
     filmPlaying=true;heroGeneration++;cancelAnimationFrame(heroFrame);cycleRequest++;
@@ -187,8 +283,12 @@
     movies.forEach(video=>{if(inView(video===mosaic?canvas.parentElement:video)){if(video===cycle){cycleVisible=true;showCycle()}else startMovie(video)}});
   }
   supplementary.addEventListener('pause',resumeBackground);
-  supplementary.addEventListener('ended',()=>{supplementaryPlay.hidden=false;resumeBackground()});
-  supplementaryPlay.addEventListener('click',()=>supplementary.play().catch(()=>{}));
+  supplementary.addEventListener('ended',()=>{supplementary.controls=false;supplementaryPlay.hidden=false;resumeBackground()});
+  supplementaryPlay.addEventListener('click',()=>supplementary.play().catch(()=>{
+    supplementary.controls=true;
+    supplementaryPlay.hidden=true;
+    resumeBackground();
+  }));
   document.querySelectorAll('video[data-stop]').forEach(video=>video.addEventListener('timeupdate',()=>{video.parentElement.querySelector('.stop-label').hidden=video.currentTime<Number(video.dataset.stop)}));
   setInterval(()=>{
     for(const id of ['drawing','reach','hold','retrained-reach','response']){const pair=[...document.querySelectorAll(`video[data-pair="${id}"]`)];if(pair.length===2&&pair.every(v=>!v.paused)&&Math.abs(pair[0].currentTime-pair[1].currentTime)>.08)pair[1].currentTime=pair[0].currentTime;}

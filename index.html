@@ -14,39 +14,58 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=3.10-author">
-  <script src="app.js?v=3.9-abstract" defer></script>
+  <link rel="preload" as="image" href="assets/videos/hero-rear-v5.jpg" media="(min-width:901px), (min-width:601px) and (orientation:landscape)">
+  <link rel="stylesheet" href="style.css?v=3.12">
+  <script src="app.js?v=3.11" defer></script>
 </head>
 <body>
 <header class="hero" id="top">
   <div class="v5-screen" aria-hidden="true">
     <div class="v5-sequential">
-      <video id="v5-rear" width="1920" height="1080" class="active" data-hero-src="assets/videos/hero-rear-v5.mp4" poster="assets/videos/hero-rear-v5.jpg" autoplay muted loop playsinline preload="metadata"></video>
-      <video id="v5-front" width="1920" height="1080" data-hero-src="assets/videos/hero-front-v5.mp4" poster="assets/videos/hero-front-v5.jpg" autoplay muted loop playsinline preload="metadata"></video>
+      <video id="v5-rear" width="1920" height="1080" class="active" data-hero-src="assets/videos/hero-rear-v5.mp4" poster="assets/videos/hero-rear-v5.jpg" muted playsinline preload="none"></video>
+      <video id="v5-front" width="1920" height="1080" data-hero-src="assets/videos/hero-front-v5.mp4" data-hero-poster="assets/videos/hero-front-v5.jpg" muted playsinline preload="none"></video>
       <video id="v7-head-on" width="1920" height="1080" data-hero-src="assets/videos/cycle-head-on-v7.mp4" data-hero-poster="assets/videos/cycle-head-on-v7.jpg" muted playsinline preload="none"></video>
     </div>
     <div class="v5-grid">
-      <video id="v5-grid" width="1920" height="1080" data-hero-src="assets/videos/hero-grid-v5.mp4" poster="assets/videos/hero-grid-v5.jpg" autoplay muted loop playsinline preload="metadata"></video>
+      <video id="v5-grid" width="1920" height="1080" data-hero-src="assets/videos/hero-grid-v5.mp4" data-hero-poster="assets/videos/hero-grid-v5.jpg" muted loop playsinline preload="none"></video>
       <div class="tile-words"><span>Stroke</span><span>Pocket</span><span>18 of 24</span><span>Feet planted</span></div>
     </div>
-    <div class="v5-local-scrim"></div>
   </div>
-  <span class="v5-segment-label">Rear three-quarter · stroke</span>
-  <p class="v5-footnote">Two separate hardware strokes. Background and overhead safety rig defocused; the robot, cue, table and balls are unaltered.</p>
-  <div class="hero-backdrop" aria-hidden="true"></div>
-  <div class="hero-film" aria-hidden="true">
-    <div class="hero-row rear"><video id="hero-rear" width="1600" height="900" data-hero-src="assets/videos/hero-rear34.mp4" autoplay muted loop playsinline preload="metadata" poster="assets/videos/hero-rear34.jpg"></video><span>Rear three-quarter · stroke</span></div>
-    <div class="hero-row front"><video id="hero-front" width="1280" height="720" data-hero-src="assets/videos/hero-front-mobile.mp4" autoplay muted loop playsinline preload="metadata" poster="assets/videos/hero-front-mobile.jpg"></video><span>Front · pocket</span></div>
+  <div class="masthead">
+    <div class="hero-brand"><img src="assets/images/rl2-banner-on-dark.webp" width="640" height="98" alt="RL² Lab — Real Life &amp; Real Learning Lab"></div>
+    <nav class="hero-nav" aria-label="Page navigation"><div><a href="#abstract">Overview</a><a href="#method">Method</a><a href="#results">Results</a><a class="author-link" href="https://sii-k7.github.io/" target="_blank" rel="noopener">Author page <span aria-hidden="true">↗</span></a></div></nav>
   </div>
-  <nav class="hero-nav" aria-label="Page navigation"><div><a href="#abstract">Overview</a><a href="#method">Method</a><a href="#results">Results</a><a class="author-link" href="https://sii-k7.github.io/" target="_blank" rel="noopener">Author page <span aria-hidden="true">↗</span></a></div></nav>
+  <div class="hero-film">
+    <div class="hero-row rear"><video id="hero-rear" width="1600" height="900" data-hero-src="assets/videos/hero-rear34.mp4" muted loop playsinline preload="none" poster="assets/videos/hero-rear34.jpg" aria-label="Rear three-quarter · stroke"></video></div>
+    <div class="hero-row front"><video id="hero-front" width="1280" height="720" data-hero-src="assets/videos/hero-front-mobile.mp4" muted loop playsinline preload="none" poster="assets/videos/hero-front-mobile.jpg" aria-label="Front · pocket"></video></div>
+    <button class="swap-angle" type="button" aria-label="Switch to front view">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h17l-4-4M21 16H4l4 4"/></svg>
+    </button>
+  </div>
   <div class="hero-copy">
     <h1 id="project-name">OnCue</h1>
     <p class="paper-title">Reusing a Humanoid Whole-Body Policy for Precision Manipulation</p>
     <p class="authors"><span class="author-item"><a class="author-home" href="https://sii-k7.github.io/" target="_blank" rel="noopener">Keqi Zhu</a><sup>1,2,3</sup>,</span> <span class="author-item">Zhengyao Wang<sup>2</sup>,</span> <span class="author-item">Zixuan Li<sup>2</sup>,</span> <span class="author-item">Chenhan Xiong<sup>2</sup>,</span> <span class="author-item">Haoyang Li<sup>2,3</sup>,</span> <span class="author-item">Liyun Yan<sup>2,3</sup>,</span> <span class="author-item">Yizhi Chen<sup>3,4</sup>,</span> <span class="author-item">Zhanxiang Cao<sup>2,3</sup>,</span> <span class="author-item">Yue Gao<sup>2,3,†</sup></span></p>
     <p class="affiliations"><span><sup>1</sup> Zhejiang University</span> <span><sup>2</sup> RL² Lab, Shanghai Jiao Tong University</span> <span><sup>3</sup> Shanghai Innovation Institute</span> <span><sup>4</sup> Tongji University</span> <span><sup>†</sup> Corresponding author</span></p>
-    <div class="hero-brand"><img src="assets/images/rl2-banner-on-dark.webp" width="640" height="98" alt="RL² Lab — Real Life &amp; Real Learning Lab"></div>
-    <div class="hero-actions" aria-label="Project resources"><a href="https://arxiv.org/abs/2612.16075">Paper</a><a href="#supplementary">Video</a><button disabled>Code <small>coming soon</small></button><a href="#bibtex">BibTeX</a><a class="hero-slides-pill" href="./ppt/">Try the Shot <span aria-hidden="true">↗</span></a></div>
+    <div class="hero-actions" aria-label="Project resources">
+      <a href="https://arxiv.org/abs/2612.16075"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6zM14 3v6h5M9 13h7m-7 4h5"/></svg>Paper</a>
+      <a href="#supplementary"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z" fill="currentColor" stroke="none"/></svg>Video</a>
+      <a href="#bibtex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5a6 6 0 0 0-5 6v7h6v-7H4M20 5a6 6 0 0 0-5 6v7h6v-7h-6"/></svg>BibTeX</a>
+      <button disabled>Code <small>coming soon</small></button>
+      <a class="hero-slides-pill" href="./ppt/">Try the Shot <span aria-hidden="true">↗</span></a>
+    </div>
     <p class="hero-caption">Two strokes from the robot’s sessions. Background and overhead safety rig defocused; the robot, cue, table and balls are unaltered.</p>
+  </div>
+  <div class="film-bar">
+    <div class="film-controls">
+      <button type="button" id="film-toggle" aria-label="Pause background video">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M9 6v12m6-12v12"/><path class="play" d="M8 5v14l11-7z"/></svg>
+      </button>
+      <div id="takes" role="group" aria-label="Hardware strokes"></div>
+      <span class="v5-segment-label">Rear three-quarter · stroke</span>
+    </div>
+    <p class="v5-footnote">Two separate hardware strokes. Background and overhead safety rig defocused; the robot, cue, table and balls are unaltered.</p>
+    <a class="down" href="#abstract" aria-label="Scroll to overview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
   </div>
 </header>
 <nav class="sticky-nav" aria-label="Section navigation" aria-hidden="true" inert>
@@ -56,7 +75,7 @@
 </nav>
 <main>
 <section class="section wrap intro" id="abstract">
-  <div class="section-head"><p class="eyebrow">OVERVIEW</p><h2 style="text-wrap: balance">Precision, balance and tool use, <span>in one stroke.</span></h2></div>
+  <div class="section-head"><p class="eyebrow">OVERVIEW</p><h2>Precision, balance and tool use, <span>in one stroke.</span></h2></div>
   <div class="intro-media" id="supplementary">
     <div class="supplementary-frame">
       <video id="supplementary-video" width="1920" height="1080" controls playsinline preload="none" poster="assets/videos/oncue-supplementary.jpg" aria-label="OnCue supplementary video">
@@ -71,15 +90,15 @@
 </section>
 <section class="section panel mint" id="results"><div class="wrap">
   <div class="section-head"><p class="eyebrow">REAL-WORLD BILLIARDS</p><h2>One fixed policy pockets <span>18 of 24 shots</span> on a real Unitree G1.</h2><p>Five novice humans averaged 11/24 on the same shot. Planar metrology: 0.38° median outgoing-angle error over 23 valid impacts. Fixed stance. Pre-stroke head-camera aiming. Onboard sensing.</p></div>
-  <div class="featured"><figure class="clip slow"><video data-src="assets/videos/acceptance-feature-v6.mp4" poster="assets/videos/acceptance-feature-v6.jpg" width="1280" height="720" autoplay muted loop playsinline preload="none" aria-label="A pocketed acceptance shot in four-times slow motion"></video><figcaption><b>ACCEPTANCE SHOT</b><span>4× slow motion</span></figcaption></figure><p class="caption">0.9 m/s · shot 1 · pocketed · 4× slow motion</p></div>
+  <div class="featured"><figure class="clip slow"><video data-src="assets/videos/acceptance-feature-v6.mp4" poster="assets/videos/acceptance-feature-v6.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-label="A pocketed acceptance shot in four-times slow motion"></video><figcaption><b>ACCEPTANCE SHOT</b><span>4× slow motion</span></figcaption></figure><p class="caption">0.9 m/s · shot 1 · pocketed · 4× slow motion</p></div>
   <div class="acceptance-head"><h3>18 pocketed, 6 missed</h3><p>Every shot, in report order. Select a tile to watch it alone.</p></div>
-  <div class="wall" id="acceptance-wall"><canvas id="wall-canvas" aria-hidden="true"></canvas><div id="wall-tiles" class="wall-tiles" aria-label="Acceptance shots"></div><video id="wall-video" width="1920" height="504" autoplay data-src="assets/videos/acceptance-wall.mp4" poster="assets/videos/acceptance-wall.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+  <div class="wall" id="acceptance-wall"><canvas id="wall-canvas" aria-hidden="true"></canvas><div id="wall-tiles" class="wall-tiles" aria-label="Acceptance shots"></div><video id="wall-video" width="1920" height="504" data-src="assets/videos/acceptance-wall.mp4" poster="assets/videos/acceptance-wall.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div>
   <p class="caption">Rows follow the report: 0.9 m/s, 0.8 m/s, then 1.0 m/s. Outcomes were scored by the operator; impact timing for 1.0 m/s shot 4 is approximate.</p>
   
 </div></section>
 <section class="section panel rose" id="conflict"><div class="wrap">
   <div class="section-head"><p class="eyebrow">THE CONFLICT</p><h2>With Naive Override, the policy <span>fights the arm.</span></h2><p>The fixed policy interprets commanded arm motion as an error. The interface removes predicted self-motion from its kinematic observations while retaining physical IMU feedback.</p></div>
-  <div class="comparison-grid"><figure class="clip comparison good"><video width="1280" height="720" data-src="assets/videos/phi.mp4" poster="assets/videos/phi.jpg" autoplay muted loop playsinline preload="none" aria-label="OnCue hardware stroke with planted feet"></video><figcaption><b>ONCUE</b><span>Planted feet · completed</span></figcaption></figure><figure class="clip comparison bad"><video width="1280" height="720" data-src="assets/videos/raw.mp4" poster="assets/videos/raw.jpg" autoplay muted loop playsinline preload="none" aria-label="Naive Override hardware stroke, stopped by safety guard"></video><figcaption><b>NAIVE OVERRIDE</b><span>Both feet lift · safety auto-disable</span></figcaption></figure></div>
+  <div class="comparison-grid"><figure class="clip comparison good"><video width="1280" height="720" data-src="assets/videos/phi.mp4" poster="assets/videos/phi.jpg" muted loop playsinline preload="none" aria-label="OnCue hardware stroke with planted feet"></video><figcaption><b>ONCUE</b><span>Planted feet · completed</span></figcaption></figure><figure class="clip comparison bad"><video width="1280" height="720" data-src="assets/videos/raw.mp4" poster="assets/videos/raw.jpg" muted loop playsinline preload="none" aria-label="Naive Override hardware stroke, stopped by safety guard"></video><figcaption><b>NAIVE OVERRIDE</b><span>Both feet lift · safety auto-disable</span></figcaption></figure></div>
   <p class="caption">In the harness check, OnCue completed 3/3 with planted feet; Naive Override failed all 3 via automatic safety disable. Shot 3 lifted both feet.</p>
   <div class="chart-card"><div><h3>Switch the observation.</h3><p>Simulated pelvis displacement after stroke onset, nominal stance at 1.0 m/s. Curves show mean ± SD over five runs.</p><div class="switch" aria-label="Observation mode"><button data-mode="phi" aria-pressed="true">OnCue</button><button data-mode="raw" aria-pressed="false">Naive Override</button></div><div class="peak"><strong id="peak-value">7.1 mm</strong><span>peak pelvis excursion</span></div></div><div class="chart"><svg id="pelvis" viewBox="0 0 650 330" role="img" aria-label="Pelvis displacement versus time: OnCue and Naive Override"></svg></div></div>
 </div></section>
@@ -87,7 +106,7 @@
   <div class="section-head"><p class="eyebrow">THE FRAMEWORK</p><h2>Four analytic pieces around <span>one fixed policy.</span></h2><p>The policy keeps its weights. A small interface coordinates the path, arm, observation and body support.</p></div>
   <figure class="framework"><button id="framework-open" class="framework-open" aria-label="Open a zoomable framework diagram"><img src="assets/images/framework.png?v=3.9-abstract" width="4296" height="2040" alt="OnCue feedback correction, task and optional support, fixed policy and plant, with the shot cycle and active modules."></button><figcaption>Control framework and shot cycle from the paper. Arm and body-support commands occupy disjoint joint sets. Select the diagram to zoom.</figcaption></figure>
   <div class="module-grid"><article class="module red-module"><b>Φ</b><h3>Feedback correction</h3><p>Predict self-motion and subtract it from kinematic policy inputs; retain residuals and the physical IMU.</p></article><article class="module blue-module"><b>P, A</b><h3>Path &amp; arm</h3><p>Lock the cue geometry before the stroke and smoothly hand the arm to a precision controller.</p></article><article class="module blue-module"><b>B</b><h3>Body support</h3><p>Preview arm loads and add leg-and-waist support offsets to steady the torso.</p></article><article class="module green-module"><b>π</b><h3>Fixed policy</h3><p>The whole-body policy supplies posture and balance throughout the motion.</p></article></div>
-  <div class="cycle"><div class="cycle-copy"><h3>The shot cycle, in four phases.</h3><p>Select a phase to see which modules are active.</p><div class="steps" role="tablist" aria-label="Shot phase"><button role="tab" data-step="0">Stand</button><button role="tab" data-step="1">Bend &amp; aim</button><button role="tab" data-step="2">Stroke &amp; return</button><button role="tab" data-step="3">Rise</button></div><p class="cycle-disclosure">Four separate strokes, four viewpoints.</p><div class="viewpoints" role="group" aria-label="Shot viewpoint"><button type="button" data-view="side">Side</button><button type="button" data-view="front-left">Front-left</button><button type="button" data-view="head-on">Head-on</button><button type="button" data-view="rear">Rear</button></div></div><div class="cycle-card" id="cycle-panel" role="tabpanel"><figure class="clip cycle-clip"><video id="cycle-video" width="1920" height="1080" data-src="assets/videos/cycle-front-left-v7.mp4" poster="assets/videos/cycle-front-left-v7.jpg" autoplay muted loop playsinline preload="none" aria-label="Selected phase of the shot cycle"></video><figcaption><b id="cycle-view-label">FRONT-LEFT VIEW</b></figcaption></figure><div><h4>Active modules</h4><div id="cycle-chips" class="chips"></div><p id="cycle-description"></p></div></div></div>
+  <div class="cycle"><div class="cycle-copy"><h3>The shot cycle, in four phases.</h3><p>Select a phase to see which modules are active.</p><div class="steps" role="tablist" aria-label="Shot phase"><button role="tab" data-step="0">Stand</button><button role="tab" data-step="1">Bend &amp; aim</button><button role="tab" data-step="2">Stroke &amp; return</button><button role="tab" data-step="3">Rise</button></div><p class="cycle-disclosure">Four separate strokes, four viewpoints.</p><div class="viewpoints" role="group" aria-label="Shot viewpoint"><button type="button" data-view="side">Side</button><button type="button" data-view="front-left">Front-left</button><button type="button" data-view="head-on">Head-on</button><button type="button" data-view="rear">Rear</button></div></div><div class="cycle-card" id="cycle-panel" role="tabpanel"><figure class="clip cycle-clip"><video id="cycle-video" width="1920" height="1080" data-src="assets/videos/cycle-front-left-v7.mp4" poster="assets/videos/cycle-front-left-v7.jpg" muted loop playsinline preload="none" aria-label="Selected phase of the shot cycle"></video><figcaption><b id="cycle-view-label">FRONT-LEFT VIEW</b></figcaption></figure><div><h4>Active modules</h4><div id="cycle-chips" class="chips"></div><p id="cycle-description"></p></div></div></div>
 </section>
 <section class="section panel sky" id="skills"><div class="wrap">
   <div class="section-head"><p class="eyebrow">ACROSS CONTROLLERS</p><h2>One arm response model, three additional controllers, <span>zero falls.</span></h2><p>The same interface is reused across three MuJoCo checkpoints, without body support in these hand tasks.</p></div>
